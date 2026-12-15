@@ -1,5 +1,6 @@
 const TelegramBot = require('node-telegram-bot-api');
-const token = '577241356:AAHtUR7DXRLPbPVJxU4w6R05ef7vMaLxWK0';
+const token = process.env.TELEGRAM_BOT_TOKEN;
+if (!token) throw new Error('TELEGRAM_BOT_TOKEN is required');
 const bot = new TelegramBot(token, {polling: true});
  
 var names = new Array('Саня', 'Чайка', 'Лера', 'Маша', 'Антон'); 
